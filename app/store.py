@@ -54,12 +54,43 @@ def add_file(path, collection, source=None):
     return len(chunks)
 
 
+# def search(question, collection, top_k=3):
+#     vector = llm.embed([question], "RETRIEVAL_QUERY")[0]
+#     with connect() as db:
+#         return db.execute(
+#             "SELECT source, section, page, content, "
+#             "1 - (embedding <=> %s::vector) AS score FROM kb_chunks "
+#             "WHERE collection=%s ORDER BY embedding <=> %s::vector LIMIT %s",
+#             (vector, collection, vector, top_k),
+#         ).fetchall()
+
+
 def search(question, collection, top_k=3):
+    collection = collection.strip().lower()
+    use_rerank = os.getenv("RERANK") == "1"
+    limit = max(20, top_k) if use_rerank else top_k
     vector = llm.embed([question], "RETRIEVAL_QUERY")[0]
     with connect() as db:
-        return db.execute(
+        rows = db.execute(
             "SELECT source, section, page, content, "
             "1 - (embedding <=> %s::vector) AS score FROM kb_chunks "
             "WHERE collection=%s ORDER BY embedding <=> %s::vector LIMIT %s",
-            (vector, collection, vector, top_k),
+            (vector, collection, vector, limit),
         ).fetchall()
+    return llm.rerank(question, rows, top_k) if use_rerank else rows
+
+def list_files(collection):
+    with connect() as db:
+        return db.execute(
+            "SELECT source, count(*) AS chunks FROM kb_chunks "
+            "WHERE collection=%s GROUP BY source ORDER BY source",
+            (collection.strip().lower(),),
+        ).fetchall()
+
+
+def delete_file(collection, source):
+    with connect() as db:
+        return db.execute(
+            "DELETE FROM kb_chunks WHERE collection=%s AND source=%s",
+            (collection.strip().lower(), source),
+        ).rowcount

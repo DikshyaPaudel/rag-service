@@ -66,3 +66,28 @@ def ask(query: Query):
         "answer": llm.answer(query.question, chunks),
         "sources": [{k: c[k] for k in ("source", "section", "page")} for c in chunks],
     }
+
+
+@app.get("/documents", dependencies=[Depends(check_key)])
+def list_documents(collection: str):
+    return {"documents": store.list_files(collection)}
+
+
+@app.delete("/documents", dependencies=[Depends(check_key)])
+def delete_document(collection: str, source: str):
+    removed = store.delete_file(collection, source)
+    if not removed:
+        raise HTTPException(404, "No such document")
+    return {"source": source, "chunks_removed": removed}
+
+@app.get("/documents", dependencies=[Depends(check_key)])
+def list_documents(collection: str):
+    return {"documents": store.list_files(collection)}
+
+
+@app.delete("/documents", dependencies=[Depends(check_key)])
+def delete_document(collection: str, source: str):
+    removed = store.delete_file(collection, source)
+    if not removed:
+        raise HTTPException(404, "No such document")
+    return {"source": source, "chunks_removed": removed}

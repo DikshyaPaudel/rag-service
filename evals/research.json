@@ -1,0 +1,80 @@
+{
+ "collection": "research",
+ "questions": [
+  {
+   "question": "What are the three fundamental parts of a RAG pipeline?",
+   "expect": [
+    "three fundamental"
+   ]
+  },
+  {
+   "question": "What is non-parametric memory?",
+   "expect": [
+    "outside of a model"
+   ]
+  },
+  {
+   "question": "Why must queries and documents use the same embedding model?",
+   "expect": [
+    "same embedding model"
+   ]
+  },
+  {
+   "question": "What is the blinkered chunk effect?",
+   "expect": [
+    "blinkered chunk effect"
+   ]
+  },
+  {
+   "question": "What opportunities does RAG offer according to Table 2?",
+   "expect": [
+    "Grounding",
+    "Initial cost of ownership"
+   ]
+  },
+  {
+   "question": "Which challenges does RAG amplify?",
+   "expect": [
+    "Potential new biases",
+    "Retrieval effectiveness"
+   ]
+  },
+  {
+   "question": "How does RAFT prepare a model?",
+   "expect": [
+    "synthetic dataset"
+   ]
+  },
+  {
+   "question": "Which method refines a chain of thought using retrieved information?",
+   "expect": [
+    "retrieval-augmented thoughts"
+   ]
+  },
+  {
+   "question": "Can RAG help search across many separate data sources?",
+   "expect": [
+    "federated search"
+   ]
+  },
+  {
+   "question": "How is a model changed during fine-tuning?",
+   "expect": [
+    "update the parameters"
+   ]
+  },
+  {
+   "question": "How can the ranking of search results be improved?",
+   "expect": [
+    "hybrid searches"
+   ]
+  },
+  {
+   "question": "How might RAG help companies follow regulations?",
+   "expect": [
+    "AI Act asks"
+   ]
+  }
+ ]
+}
+
