@@ -5,3 +5,4 @@ google-genai
 psycopg[binary]
 pymupdf4llm
 python-dotenv
+langgraph

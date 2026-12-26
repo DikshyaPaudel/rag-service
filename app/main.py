@@ -90,3 +90,8 @@ def delete_document(collection: str, source: str):
     if not removed:
         raise HTTPException(404, "No such document")
     return {"source": source, "chunks_removed": removed}
+@app.post("/agent", dependencies=[Depends(check_key)])
+def agent_ask(query: Query):
+    from . import agent
+
+    return agent.run(query.question, query.collection)
