@@ -3,11 +3,12 @@ import secrets
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 
 from fastapi import Depends, FastAPI, Form, Header, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
-from . import llm, loaders, store
+from . import followup, llm, loaders, store
 
 MAX_BYTES = 10 * 1024 * 1024
 
@@ -57,13 +58,24 @@ def search(query: Query):
     return {"results": store.search(query.question, query.collection, query.top_k)}
 
 
+class Message(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=4000)
+
+
+class Ask(Query):
+    history: list[Message] = Field(default_factory=list, max_length=20)
+
+
 @app.post("/ask", dependencies=[Depends(check_key)])
-def ask(query: Query):
-    chunks = store.search(query.question, query.collection, query.top_k)
+def ask(query: Ask):
+    question = followup.standalone(query.question, [m.model_dump() for m in query.history])
+    chunks = store.search(question, query.collection, query.top_k)
     if not chunks:
-        return {"answer": "I don't know.", "sources": []}
+        return {"answer": "I don't know.", "searched_for": question, "sources": []}
     return {
-        "answer": llm.answer(query.question, chunks),
+        "answer": llm.answer(question, chunks),
+        "searched_for": question,
         "sources": [{k: c[k] for k in ("source", "section", "page")} for c in chunks],
     }
 
@@ -71,19 +83,6 @@ def ask(query: Query):
 @app.get("/documents", dependencies=[Depends(check_key)])
 def list_documents(collection: str):
     return {"documents": store.list_files(collection)}
-
-
-@app.delete("/documents", dependencies=[Depends(check_key)])
-def delete_document(collection: str, source: str):
-    removed = store.delete_file(collection, source)
-    if not removed:
-        raise HTTPException(404, "No such document")
-    return {"source": source, "chunks_removed": removed}
-
-@app.get("/documents", dependencies=[Depends(check_key)])
-def list_documents(collection: str):
-    return {"documents": store.list_files(collection)}
-
 
 @app.delete("/documents", dependencies=[Depends(check_key)])
 def delete_document(collection: str, source: str):
