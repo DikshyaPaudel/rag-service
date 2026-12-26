@@ -1,0 +1,208 @@
+[
+ {
+  "question": "Who signs off a NPR 25,000 purchase?",
+  "sections": [
+   "Approval limits"
+  ],
+  "answer": "Department head"
+ },
+ {
+  "question": "Who signs off a NPR 100,000 purchase?",
+  "sections": [
+   "Approval limits"
+  ],
+  "answer": "Procurement manager"
+ },
+ {
+  "question": "I want to buy furniture worth 2 lakh. Whose OK do I need?",
+  "sections": [
+   "Approval limits"
+  ],
+  "answer": "Director"
+ },
+ {
+  "question": "Is one quote enough for exactly NPR 50,000?",
+  "sections": [
+   "Quotations"
+  ],
+  "answer": "Yes"
+ },
+ {
+  "question": "For a NPR 60,000 order, who approves and how many quotes?",
+  "sections": [
+   "Approval limits",
+   "Quotations"
+  ],
+  "answer": "Procurement manager, three quotations"
+ },
+ {
+  "question": "What is needed before raising a PO for NPR 150,000?",
+  "sections": [
+   "Approval limits",
+   "Quotations"
+  ],
+  "answer": "Director approval and three quotations"
+ },
+ {
+  "question": "A NPR 30,000 purchase: approver and number of quotations?",
+  "sections": [
+   "Approval limits",
+   "Quotations"
+  ],
+  "answer": "Procurement manager, one"
+ },
+ {
+  "question": "How do I start buying something?",
+  "sections": [
+   "Purchase requests"
+  ],
+  "answer": "Raise a Material Request"
+ },
+ {
+  "question": "Who raises the MR?",
+  "sections": [
+   "Purchase requests"
+  ],
+  "answer": "The department that needs the item"
+ },
+ {
+  "question": "Do I need to say why I want the item?",
+  "sections": [
+   "Purchase requests"
+  ],
+  "answer": "Yes, the reason is required"
+ },
+ {
+  "question": "We picked a pricier vendor for faster delivery. Is that allowed?",
+  "sections": [
+   "Choosing a supplier"
+  ],
+  "answer": "Yes, write the reason on the PO"
+ },
+ {
+  "question": "What do we compare between vendors?",
+  "sections": [
+   "Choosing a supplier"
+  ],
+  "answer": "Price, delivery time, warranty"
+ },
+ {
+  "question": "We have a sole source item worth NPR 90,000. What is required?",
+  "sections": [
+   "Single supplier"
+  ],
+  "answer": "Director approves a written justification; three quotations not required"
+ },
+ {
+  "question": "Machine stopped and production is halted. Part costs NPR 140,000. What do I do?",
+  "sections": [
+   "Urgent purchases"
+  ],
+  "answer": "Procurement manager approves with one quotation; document within two working days"
+ },
+ {
+  "question": "Urgent purchase of NPR 180,000. Who approves?",
+  "sections": [
+   "Urgent purchases",
+   "Approval limits"
+  ],
+  "answer": "Director, since it exceeds the urgent limit"
+ },
+ {
+  "question": "How soon must an emergency buy be written up?",
+  "sections": [
+   "Urgent purchases"
+  ],
+  "answer": "Within two working days"
+ },
+ {
+  "question": "Does wanting it quickly make a purchase urgent?",
+  "sections": [
+   "Urgent purchases"
+  ],
+  "answer": "Only if delay would stop operations"
+ },
+ {
+  "question": "Who checks the delivery when it arrives?",
+  "sections": [
+   "Receiving goods"
+  ],
+  "answer": "Storekeeper"
+ },
+ {
+  "question": "When is the GRN made?",
+  "sections": [
+   "Receiving goods"
+  ],
+  "answer": "On the day of delivery"
+ },
+ {
+  "question": "Vendor sent the wrong model. What do we do?",
+  "sections": [
+   "Damaged or wrong items"
+  ],
+  "answer": "Record as rejected; inform supplier within three working days; ask replacement or credit note"
+ },
+ {
+  "question": "Half the chairs are cracked. How is this entered in ERPNext?",
+  "sections": [
+   "Damaged or wrong items"
+  ],
+  "answer": "Rejected quantity on the Purchase Receipt"
+ },
+ {
+  "question": "Can finance pay if there is no Purchase Receipt?",
+  "sections": [
+   "Payment"
+  ],
+  "answer": "No"
+ },
+ {
+  "question": "How long after the invoice do we have to pay?",
+  "sections": [
+   "Payment"
+  ],
+  "answer": "30 days"
+ },
+ {
+  "question": "Goods came damaged. Will we still pay for the rejected ones?",
+  "sections": [
+   "Damaged or wrong items",
+   "Payment"
+  ],
+  "answer": "Not clearly stated; supplier is asked for replacement or credit note"
+ },
+ {
+  "question": "Only one supplier exists and the item costs NPR 120,000. Who approves?",
+  "sections": [
+   "Single supplier",
+   "Approval limits"
+  ],
+  "answer": "Director"
+ },
+ {
+  "question": "Can we pay a supplier in cash?",
+  "sections": [],
+  "answer": "I don't know"
+ },
+ {
+  "question": "What is the penalty for late delivery?",
+  "sections": [],
+  "answer": "I don't know"
+ },
+ {
+  "question": "Who approves employee leave?",
+  "sections": [],
+  "answer": "I don't know"
+ },
+ {
+  "question": "How do I register a new supplier?",
+  "sections": [],
+  "answer": "I don't know"
+ },
+ {
+  "question": "What warranty period is the minimum?",
+  "sections": [],
+  "answer": "I don't know"
+ }
+]
