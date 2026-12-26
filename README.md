@@ -2,7 +2,7 @@
 
 Upload Markdown, text or PDF files into a collection and ask questions about them. Answers cite their sources, and the service says "I don't know" when the passages don't cover a question.
 
-Built with FastAPI, PostgreSQL + pgvector and Gemini.
+Built with FastAPI, PostgreSQL + pgvector, LangGraph and Gemini.
 
 ## Features
 - Upload, list and delete documents, grouped into collections
@@ -10,12 +10,14 @@ Built with FastAPI, PostgreSQL + pgvector and Gemini.
 - Vector search with cited answers
 - Follow-up questions using chat history sent by the caller
 - Optional model-based reranking (off by default)
+- Agentic search with LangGraph for questions that need several rules
 - Retrieval evals and automated tests
 
 ## How it works
 ```
 upload -> extract text -> chunk -> embed -> pgvector
 ask -> rewrite follow-up -> embed -> search collection -> Gemini answers with citations
+agent -> split question -> search each part -> check for gaps (2 search rounds max) -> answer
 ```
 
 ## Setup
@@ -41,6 +43,7 @@ Every request needs the `x-api-key` header.
 | `DELETE /documents` | Delete one file |
 | `POST /search` | Return matching passages |
 | `POST /ask` | Answer with sources; accepts `history` |
+| `POST /agent` | Split the question, search each part, then answer |
 
 ```json
 {"question": "Who approves a NPR 40,000 purchase?", "collection": "procurement"}
@@ -73,9 +76,13 @@ Hybrid and rewriting were tried in an earlier script. Vector search is used: hyb
 
 **Fixed failure:** a table question returned 1 of 5 items because the table was split across chunks. Keeping the table whole returned 5 of 5.
 
+**Agent:** on an urgent, single-supplier purchase question, `/ask` did not retrieve the single-supplier rule. The agent did and included the director's approval. In two recorded agent runs, one wrote NPR 1,500,000 instead of 150,000 and the other was correct. The response now lists `unsupported_amounts`: numbers found in neither the question nor the passages. This is one question, not an accuracy score.
+
 ## Limitations
 - One shared API key; collections organise data but are not access control
 - No scanned-document or image support as a tested feature
 - Heading detection in PDFs is not always correct
+- The agent makes several model calls per question, so it is slower and uses more quota
+- The amount check only flags numbers of four or more characters; it cannot tell if a real number is used for the wrong rule
 - Files are processed during the upload request, so large files are slow
 - Free-tier AI services may use prompts, so use only public or made-up documents
